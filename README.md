@@ -184,18 +184,18 @@ Thinking/solving **<ins>pictorially</ins>** means **<ins>drawing the problem ele
   - Many times, such constraints make a special problem out of a general one. **<ins>Ignoring them is a fatal mistake</ins>**.
 - Do you remember the **<ins>complexity table</ins>**? Some estimations that may help:
 
-| N | Complexity | Possible Algorithms & Techniques |
-| --- | --- | --- |
-| 10<sup>18</sup> | O(log N) | Binary & Ternary Search / Matrix Power / Cycle Tricks / Big Simulation Steps / Values ReRank |
-| 100,000,000 | O(N) | A linear solution - may be a greedy algorithm |
-| 40,000,000 | O(N log N) | Linear # calls to Binary & Ternary Search / Pre-processing & Querying / D & C |
-| 10,000 | O(N<sup>2</sup>) | Ad hoc / DP / Greedy / D & C / B & B |
-| 500 | O(N<sup>3</sup>) | Ad hoc / DP / Greedy / ... |
-| 90 | O(N<sup>4</sup>) | Ad hoc / DP / Greedy / ... |
-| 30 – 50 | | Search with pruning - Branch and Bound |
-| 40 | O(2<sup>N/2</sup>) | Meet in the Middle |
-| 20 | O(2<sup>N</sup>) | Backtracking / Generating 2<sup>N</sup> Subsets |
-| 11 | O(N!) | Factorial / Permutations / Combination Algorithm |
+| N               | Complexity         | Possible Algorithms & Techniques                                                             |
+| --------------- | ------------------ | -------------------------------------------------------------------------------------------- |
+| 10<sup>18</sup> | O(log N)           | Binary & Ternary Search / Matrix Power / Cycle Tricks / Big Simulation Steps / Values ReRank |
+| 100,000,000     | O(N)               | A linear solution - may be a greedy algorithm                                                |
+| 40,000,000      | O(N log N)         | Linear # calls to Binary & Ternary Search / Pre-processing & Querying / D & C                |
+| 10,000          | O(N<sup>2</sup>)   | Ad hoc / DP / Greedy / D & C / B & B                                                         |
+| 500             | O(N<sup>3</sup>)   | Ad hoc / DP / Greedy / ...                                                                   |
+| 90              | O(N<sup>4</sup>)   | Ad hoc / DP / Greedy / ...                                                                   |
+| 30 – 50         |                    | Search with pruning - Branch and Bound                                                       |
+| 40              | O(2<sup>N/2</sup>) | Meet in the Middle                                                                           |
+| 20              | O(2<sup>N</sup>)   | Backtracking / Generating 2<sup>N</sup> Subsets                                              |
+| 11              | O(N!)              | Factorial / Permutations / Combination Algorithm                                             |
 
 - Sometimes the constraint is misleading, a "fake" limit:
   - E.g. what is the rightmost digit of `n!` where `n < 10^18`? Starting from `n = 5`, the answer is zero!
@@ -402,7 +402,7 @@ Given a set of boxes, each box has a key and is opened by a certain key. Given a
 
 **Video:** [YouTube](https://youtu.be/YUIwEX8UEN0)
 
-One of the important ways to tackle a problem is to start from the output and analyze it and its space.
+One of the important ways to tackle a problem is to start from the **<ins>output and analyze it and its space</ins>**.
 
 When we are solving a problem, there could be many candidate solutions for it.
 
