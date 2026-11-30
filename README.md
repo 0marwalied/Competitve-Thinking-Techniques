@@ -1,407 +1,561 @@
-# [Tackling a problem](https://youtu.be/fd0Ebfa_mJ0?si=FMHr71z8_ftqEkfb)
+# Thinking Techniques
 
-## Before tackling a problem you should be:
+## Contents
 
-- Ready / Relax
+1. [Tackling a Problem](#tackling-a-problem)
+2. [Thinking on Paper, Not on the PC](#thinking-on-paper-not-on-the-pc)
+3. [Brainstorm, Rank, Approach](#brainstorm-rank-approach)
+4. [Thinking Concretely, Symbolically, Pictorially](#thinking-concretely-symbolically-pictorially)
+5. [Problem Constraints](#problem-constraints)
+6. [Problem Abstraction](#problem-abstraction)
+7. [Problem Reverse](#problem-reverse)
+8. [Problem Simplification](#problem-simplification)
+9. [Thinking Incrementally](#thinking-incrementally)
+10. [Problem Domain Re-interpretation](#problem-domain-re-interpretation)
+11. [Search Space and Output Analysis](#search-space-and-output-analysis)
 
-- Active as if you are in a conest
+---
 
-- Challenge Spirit
+## Tackling a Problem
 
+**Video:** [YouTube](https://youtu.be/fd0Ebfa_mJ0)
+
+### Before tackling a problem, you should be
+
+- Ready / Relaxed
+- Active, as if you are in a contest
+- In a challenge spirit
 - Don't rush / Don't panic
+- Check your watch: monitor your progress
 
-- Check your watch - Monitor your progress
+### Solving a problem in stages
 
-## We could think in Solving a problem as stages:
-
-1. Reading and correctly "understanding" problem statement
-
-2. "Thinking" in a solution -> Verifying it
-
+1. Reading and correctly "understanding" the problem statement
+2. "Thinking" of a solution, then verifying it
 3. Coding
-
-4. Debugging if necessary
-
+4. Debugging, if necessary
 5. Testing
 
-## Hence your overall performance depends on performance in every stage.
+### Your overall performance depends on every stage
 
-- The more better in one of stages, the better overall performance.
+- The better you are in one of the stages, the better your overall performance.
+- So your practice plans must care about all the stages.
+- Always measure the time you spend in every phase. This helps you find your problems.
+- The training must be varied, and you should focus on your weaknesses.
+- Another dimension of performance is your speed.
 
-- Then, your practice plans must care with all the stages.
+### Reading the Problem Statement
 
-- Always measure time you do for every phase, this will help you know your problems
+Although we read it fast, it is one of the most popular reasons for **<ins>failure!</ins>**
 
-- The training must be varied and you should focus on your weaknesses.
+The best way to avoid that is to be organized, to have a **<ins>DISCIPLINE</ins>** while reading: a systematic way of reading.
 
-- Another dimension for performance is your speed.
-
-# Reading problem statement
-
-Although we read it fast, it is one of popular reason for **<ins>failure!</ins>**
-The best way to avoid that is to be organized - to have a **<ins>DISIPLINE</ins>** during reading: a systematic way of reading
-
-1. Read the problem **<ins>slowly</ins>** and think in each statement.
-   1. Make sure every statement does not **<ins>conflict</ins>** what you overall understood
-   2. Re-think in a statement, If it seems a **<ins>tricky</ins>** statement
-   3. Number All important details
-
-2. In some problems, constraints are clear (e.g. topcoder & IOI), somes times they are not.
-   1. Each time you read a constraint in mid of description, write it beside.
-   2. Never to avoid any constraints, especially unusual one `(e.g. 2 * (a+b) < c)`. Try to know why such constraints.
-   3. Sometimes constraints make problem a special case of a general one. While general may not be solvable, **<ins>a specific one could be</ins>**.
-   4. Ignoring constraints may push you approach problem trivially while it needs careful work `(n <= 10^18)`.
-   5. Ignoring constraints may push you approach problem complicatedly while it could be solved trivially `(n <= 10)`.
-   6. Sometimes constraints are not direct
-      1. Find triangle angle with 2 precision -> `360 * 10^2    (angle * 2^precision)`.
-
-   7. Sometimes more input space analysis is needed: `Given a string of (a, b, c) chars & length <= n -> we have 3^n possible string`.
-
-3. Race samples as long as they are traceable
-   1. Many times students write solutions and find samples **<ins>doesn't work</ins>**. They have to debug
-      1. Sometimes they have code mistakes and original idea is correct.
-      2. Sometimes they have code mistakes and original idea has some flaws.
-      3. Sometimes they have code mistakes and **<ins>original idea is incorrect!</ins>**.
-
+1. Read the problem **<ins>slowly</ins>** and think about each statement.
+   1. Make sure no statement **<ins>conflicts</ins>** with what you understood overall.
+   2. Re-think a statement if it seems **<ins>tricky</ins>**.
+   3. Number all important details.
+2. In some problems, constraints are clear (e.g. TopCoder & IOI); sometimes they are not.
+   1. Each time you read a constraint in the middle of the description, write it beside you.
+   2. Never ignore any constraint, especially unusual ones `(e.g. 2 * (a+b) < c)`. Try to know why such constraints exist.
+   3. Sometimes constraints make the problem a special case of a general one. While the general one may not be solvable, **<ins>a specific one could be</ins>**.
+   4. Ignoring constraints may push you to approach a problem trivially while it needs careful work `(n <= 10^18)`.
+   5. Ignoring constraints may push you to approach a problem in a complicated way while it could be solved trivially `(n <= 10)`.
+   6. Sometimes constraints are not direct:
+      - Find a triangle angle with 2-digit precision → `360 * 10^2` values `(angle * 10^precision)`.
+   7. Sometimes more input-space analysis is needed:
+      - Given a string of `(a, b, c)` chars & `length <= n` → we have `3^n` possible strings.
+3. Trace the samples, as long as they are traceable.
+   1. Many times students write solutions and find the samples **<ins>don't work</ins>**. They have to debug:
+      1. Sometimes they have code mistakes and the original idea is correct.
+      2. Sometimes they have code mistakes and the original idea has some flaws.
+      3. Sometimes they have code mistakes and the **<ins>original idea is incorrect!</ins>**
    2. Sometimes samples are trivial and mislead you.
-
-4. If text is not small, Re-read the problem statement **<ins>once</ins>**. **<ins>Make sure you you have the full picture</ins>**.
-
-5. Think in missed cases. Most of times authors don't put all basic cases. Think in them.
-
-6. **<ins>Think in boundary & Especial cases</ins>**. They are big source of **<ins>WAs & RTEs</ins>**
-   1. Think in the **<ins>smallest</ins>** boundaries `(e.g. n = 0, 1, 2 - R*C = {1*1, 1*2, 2*1, 2, 2} - str = "", str = "a", ...)`
-   2. Think in the **<ins>largest</ins>** boundaries `(e.g. n = MAX, array is fully, string has max characters, ...)`
-   3. Think in **<ins>especial</ins>** cases `(array filled with zeros, ...)`
-
-7. Tips
-   1. **<ins>NEVER to assume</ins>** something not mentioned.
-      `(E.g. given a <= 100 - then a may be < 0 - Find count in range [a, b] - then b may be < a)`
-   2. Make sure that you know exactly what is output and its "format"
+4. If the text is not small, re-read the problem statement **<ins>once</ins>**. **<ins>Make sure you have the full picture</ins>**.
+5. Think about missed cases. Most of the time, authors don't include all basic cases in the samples.
+6. **<ins>Think about boundary & special cases</ins>**. They are a big source of **<ins>WAs & RTEs</ins>**.
+   1. Think about the **<ins>smallest</ins>** boundaries `(e.g. n = 0, 1, 2 - R*C = {1*1, 1*2, 2*1, 2*2} - str = "", str = "a", ...)`
+   2. Think about the **<ins>largest</ins>** boundaries `(e.g. n = MAX, array is full, string has max characters, ...)`
+   3. Think about **<ins>special</ins>** cases `(array filled with zeros, ...)`
+7. Tips:
+   1. **<ins>NEVER assume</ins>** something that is not mentioned.
+      - E.g. given `a <= 100`, then `a` may be `< 0`.
+      - E.g. find the count in range `[a, b]`, then `b` may be `< a`.
+   2. Make sure you know exactly what the output is and its "format".
 
 ---
 
-# [Thinking - On papers Not on PC](https://youtu.be/olcmPKZNqnM?si=jivMMW8h7I_juog9)
+## Thinking on Paper, Not on the PC
 
-- Remember the comofortable zone? When you move from **<ins>easy</ins>** to **<ins>meduim</ins>** to **<ins>hard</ins>** problem. you suffer more.
-  - The more complex of problem, the MORE thinking you need about it.
+**Video:** [YouTube](https://youtu.be/olcmPKZNqnM)
 
-- One of main problems is that **<ins>coders loves the PCs</ins>** and **<ins>loves solving over the machine</ins>**.
-  - In many cases, this push them to write the solution, without doing all necessary steps first `(e.g. verifying idea/order)`
-  - The mind will be **<ins>bounded on PC</ins>** and will keep doing "work arounds" to fix idea/code.
-
-- It is much better to think on papers away of the PC. **<ins>Sketch FULL idea</ins>** and **<ins>verify</ins>** it.
-
-- Same for implementation of a hard problem, you think more about code before writing it.
-  `Write the code on the paper, make the paper compiling 😂`
-
-- Yourself will tell you coding on PC is faster, **<ins>tell her NO</ins>**, this is not easy idea/code for me.
-
-- If you sketched a code/idea and later discovered a mistake in it! **<ins>LEFT the machine</ins>**.
-  - **<ins>Back to paper</ins>**, repeat your life cycle. **<ins>NEVER to think on PC</ins>**.
-
-- Finally, In Real ICPC contest, Teams are of 3, with 1 pc. When you think on paper, **<ins>you save team time</ins>**.
-  `The team that is good at thinking on paper has 15 hours during the contest, not only 5 hours.`
+- Remember the comfort zone? When you move from an **<ins>easy</ins>** to a **<ins>medium</ins>** to a **<ins>hard</ins>** problem, you suffer more.
+  - The more complex the problem, the MORE thinking it needs.
+- One of the main problems is that **<ins>coders love PCs</ins>** and **<ins>love solving on the machine</ins>**.
+  - In many cases, this pushes them to write the solution without doing all the necessary steps first `(e.g. verifying the idea/order)`.
+  - The mind gets **<ins>bound to the PC</ins>** and keeps doing "workarounds" to fix the idea/code.
+- It is much better to think on paper, away from the PC. **<ins>Sketch the FULL idea</ins>** and **<ins>verify</ins>** it.
+- Same for implementing a hard problem: think more about the code before writing it.
+  - _Write the code on paper, make the paper compile 😂_
+- Your inner voice will tell you coding on the PC is faster. **<ins>Tell it NO</ins>**: this is not an easy idea/code for me.
+- If you sketched a code/idea and later discovered a mistake in it, **<ins>LEAVE the machine</ins>**.
+  - **<ins>Go back to paper</ins>** and repeat your life cycle. **<ins>NEVER think on the PC</ins>**.
+- Finally, in a real ICPC contest, teams are of 3 with 1 PC. When you think on paper, **<ins>you save team time</ins>**.
+  > The team that is good at thinking on paper has 15 hours during the contest, not only 5 hours.
 
 ---
 
-# [Thinking - Brainsotrm - Rank - Approach](https://youtu.be/7z1498LTCgg?si=5P5RPi9k3S9T6A9h)
+## Brainstorm, Rank, Approach
 
-- In many times, contestants start to think in a problem, found an idea `(e.g. let's make it by DP)` and start to do **<ins>"DIVING"</ins>**
-  - By Diving I mean, keep trying to solve the problem based on an idea, but time passes with no output!
+**Video:** [YouTube](https://youtu.be/7z1498LTCgg)
+
+- Many times, contestants start thinking about a problem, find an idea `(e.g. let's do it with DP)` and start **<ins>"DIVING"</ins>**.
+  - By diving I mean: they keep trying to solve the problem based on one idea, but time passes with no output!
     - In other words, you are **<ins>"STUCK in thinking"</ins>**.
-    - Sometimes, Idea is correct, but they don't study enough algorithms to know how to continue
-    - Sometimes, Idea is correct, but they don't do enough observations
-    - Sometimes, approach is correct (e.g. it is DP), but the idea itself is wrong (you need to think in other reccurance)
-    - Sometimes, approach is incorrect, and you need to think differently
+    - Sometimes the idea is correct, but they haven't studied enough algorithms to know how to continue.
+    - Sometimes the idea is correct, but they don't make enough observations.
+    - Sometimes the approach is correct (e.g. it is DP), but the idea itself is wrong (you need to think of another recurrence).
+    - Sometimes the approach is incorrect, and you need to think differently.
 
-## How to avoid stucking?
+### How to avoid getting stuck?
 
-- It is very important to **<ins>BRAINSOTRM on different solutions</ins>** that may work, before focusing on one way.
-  - E.g. Given ... Find the minium X? Think that **<ins>DP</ins>**, **<ins>greedy</ins>**, **<ins>Min Cut</ins>**, **<ins>B & B</ins>** or some **<ins>adhock</ins>** idea MAY do it.
-    1. Try to **<ins>RANK your guesses</ins>** based on your analysis.
-    2. APPROACH the problem using most probable idea to do it (which may be wrong).
-    3. **<ins>Keep your eyes on TIME</ins>**. When you start to tackle it this way?
-    4. After little analysis, **<ins>rethink about your ideas RANK</ins>**. Is current approach still the best?
-
+- It is very important to **<ins>BRAINSTORM different solutions</ins>** that may work, before focusing on one way.
+  - E.g. Given ... find the minimum X? Think that **<ins>DP</ins>**, **<ins>greedy</ins>**, **<ins>Min Cut</ins>**, **<ins>B & B</ins>** or some **<ins>ad hoc</ins>** idea MAY do it.
+    1. **<ins>RANK your guesses</ins>** based on your analysis.
+    2. APPROACH the problem using the most probable idea (which may be wrong).
+    3. **<ins>Keep your eyes on the TIME</ins>**. When did you start tackling it this way?
+    4. After a little analysis, **<ins>rethink your ideas' RANK</ins>**. Is the current approach still the best?
 - **<ins>No idea is a bad idea</ins>**
-  - Even if think idea is ridiculous, or will never work, **<ins>give it a trial</ins>**.
-    E.g. In many hard DPs one think this state is so big, we can't do it..and then an observation appears! sparce space is possible! problem is doable!
+  - Even if you think an idea is ridiculous or will never work, **<ins>give it a try</ins>**.
+  - E.g. in many hard DPs, one thinks the state is too big to handle... and then an observation appears! A sparse space is possible! The problem is doable!
 
 ---
 
-# [Thinking - Concretely, Symbolically, Pictorially](https://youtu.be/Tm_Vlkv4mOo?si=_Rcw3E-mAdwBEwMX)
+## Thinking Concretely, Symbolically, Pictorially
 
-- Think/solving **<ins>concretely</ins>** means **<ins>solving the problem using examples</ins>** `(e.g. Evlauting the series)`.
-  - E.g. You are given some forumla F(n) for a Sequence: `3 * (n+5) * (n+6) / 2 + 4`.
-  - You start to enmerate its values: 4 67 88, then work on its values
-  - Typically easy and natural
-  - Helps much in tough **<ins>pattern proplems</ins>**.
-  - Bound your mind for given example. Need carefully considering other examples.
-    ![Concerete](https://github.com/mostafa-saad/ArabicCompetitiveProgramming/blob/master/05%20Thinking%20Techniques/Algorithms_Practice_06_Thinking_Concretely_Symbolically_Pictorially/Concerete.png?raw=true)
+**Video:** [YouTube](https://youtu.be/Tm_Vlkv4mOo)
 
-- Think/solving **<ins>Symbolically</ins>** means instead of working using actual objects is to represent every thing Symbolically.
-  - E.g. You are given some forumla F(n) for a Sequence: `3 * (n+5) * (n+6) / 2 + 4`.
-  - Let F1(n) = (F(n) - 4)/3, = (n+5)\*(n+6)/2
-  - Let F2(n) = F1(n-5) ,  F2(n) = (n\*(n+1))/2 ... a popular sequence
-  - In this one, we **<ins>work over symbols not the concerete values</ins>**. `E.g. X[i-1] + X[i+1] >= 2 X[i]` for every `1 <= i <= n-1`
-  - The more you train over it, the better you recognize the solutions. Your abstractions ability improves too.
-  - **<ins>Sometimes, you can't recognize the solution without it!</ins>**
-    ![Symbolic.jpg](https://github.com/mostafa-saad/ArabicCompetitiveProgramming/blob/master/05%20Thinking%20Techniques/Algorithms_Practice_06_Thinking_Concretely_Symbolically_Pictorially/Symbolic.jpg?raw=true)
+### Concretely
 
-- Think/solving **<ins>pictorially</ins>** means **<ins>drawing the problem elements</ins>**, their relations and figuring properties from the **<ins>visualization</ins>**.
-  - In this one, we try to do **<ins>visualization</ins>**.
-  - You could visualize input elements, their relations.
-  - You could visualize the nature of the output.
-  - Many times, it appears with the **<ins>concrete or Symbolic</ins>**.
-    ![Pictorial.jpg](https://github.com/mostafa-saad/ArabicCompetitiveProgramming/blob/master/05%20Thinking%20Techniques/Algorithms_Practice_06_Thinking_Concretely_Symbolically_Pictorially/Pictorial.jpg?raw=true)
-    ![SymbolicPictorial.jpg](https://github.com/mostafa-saad/ArabicCompetitiveProgramming/blob/master/05%20Thinking%20Techniques/Algorithms_Practice_06_Thinking_Concretely_Symbolically_Pictorially/SymbolicPictorial.jpg?raw=true)
+Thinking/solving **<ins>concretely</ins>** means **<ins>solving the problem using examples</ins>** (e.g. evaluating the series).
+
+- E.g. you are given a formula `F(n)` for a sequence: `3 * (n+5) * (n+6) / 2 + 4`.
+- You start to enumerate its values (`4 67 88 ...`), then work on those values.
+- Typically easy and natural.
+- Helps a lot in tough **<ins>pattern problems</ins>**.
+- It bounds your mind to the given example. Carefully consider other examples.
+
+![Concrete](https://github.com/mostafa-saad/ArabicCompetitiveProgramming/blob/master/05%20Thinking%20Techniques/Algorithms_Practice_06_Thinking_Concretely_Symbolically_Pictorially/Concerete.png?raw=true)
+
+### Symbolically
+
+Thinking/solving **<ins>symbolically</ins>** means representing everything with symbols instead of working with actual objects.
+
+- E.g. you are given a formula `F(n)` for a sequence: `3 * (n+5) * (n+6) / 2 + 4`.
+  - Let `F1(n) = (F(n) - 4) / 3 = (n+5) * (n+6) / 2`
+  - Let `F2(n) = F1(n-5) = n * (n+1) / 2` ... a popular sequence
+- Here we **<ins>work over symbols, not concrete values</ins>**. E.g. `X[i-1] + X[i+1] >= 2 * X[i]` for every `1 <= i <= n-1`.
+- The more you train on it, the better you recognize solutions. Your abstraction ability improves too.
+- **<ins>Sometimes, you can't recognize the solution without it!</ins>**
+
+![Symbolic](https://github.com/mostafa-saad/ArabicCompetitiveProgramming/blob/master/05%20Thinking%20Techniques/Algorithms_Practice_06_Thinking_Concretely_Symbolically_Pictorially/Symbolic.jpg?raw=true)
+
+### Pictorially
+
+Thinking/solving **<ins>pictorially</ins>** means **<ins>drawing the problem elements</ins>** and their relations, and figuring out properties from the **<ins>visualization</ins>**.
+
+- You could visualize the input elements and their relations.
+- You could visualize the nature of the output.
+- Many times, it appears together with the **<ins>concrete or symbolic</ins>** way.
+
+![Pictorial](https://github.com/mostafa-saad/ArabicCompetitiveProgramming/blob/master/05%20Thinking%20Techniques/Algorithms_Practice_06_Thinking_Concretely_Symbolically_Pictorially/Pictorial.jpg?raw=true)
+
+![Symbolic + Pictorial](https://github.com/mostafa-saad/ArabicCompetitiveProgramming/blob/master/05%20Thinking%20Techniques/Algorithms_Practice_06_Thinking_Concretely_Symbolically_Pictorially/SymbolicPictorial.jpg?raw=true)
 
 ---
 
-# [Thinking - Problem Constraints](https://youtu.be/6Fx8T_NBA7Q?si=Uj6o0cJ_bjTtpBkR)
+## Problem Constraints
 
-- Sometimes Problem Constrains are the clue. Many times it is a guide of how algorithm should be complex! Rarely misleading.
-  - N = 10, Not like N = 100, Not like N = 10^12, Not like 10^18
+**Video:** [YouTube](https://youtu.be/6Fx8T_NBA7Q)
 
-- Constraints may be traditional: `3 <= N <= 50` Sometimes they are problem domain specific: `max(2*a + b, c) < d`
-  - This one is so critical, never ignore them if you don't understand why this constraint is important
-    Many times, such constraints makes a special problem out of a general one. **<ins>Ignoring them is fatal mistake</ins>**.
+- Sometimes the problem constraints are the clue. Many times they guide how complex the algorithm should be! Rarely misleading.
+  - `N = 10` is not like `N = 100`, not like `N = 10^12`, not like `N = 10^18`.
+- Constraints may be traditional: `3 <= N <= 50`. Sometimes they are problem-domain specific: `max(2*a + b, c) < d`.
+  - The domain-specific ones are critical. Never ignore them if you don't understand why the constraint is there.
+  - Many times, such constraints make a special problem out of a general one. **<ins>Ignoring them is a fatal mistake</ins>**.
+- Do you remember the **<ins>complexity table</ins>**? Some estimations that may help:
 
-- Do you remember the **<ins>complexity table</ins>**? Some estimations that may help
+| N | Complexity | Possible Algorithms & Techniques |
+| --- | --- | --- |
+| 10<sup>18</sup> | O(log N) | Binary & Ternary Search / Matrix Power / Cycle Tricks / Big Simulation Steps / Values ReRank |
+| 100,000,000 | O(N) | A linear solution - may be a greedy algorithm |
+| 40,000,000 | O(N log N) | Linear # calls to Binary & Ternary Search / Pre-processing & Querying / D & C |
+| 10,000 | O(N<sup>2</sup>) | Ad hoc / DP / Greedy / D & C / B & B |
+| 500 | O(N<sup>3</sup>) | Ad hoc / DP / Greedy / ... |
+| 90 | O(N<sup>4</sup>) | Ad hoc / DP / Greedy / ... |
+| 30 – 50 | | Search with pruning - Branch and Bound |
+| 40 | O(2<sup>N/2</sup>) | Meet in the Middle |
+| 20 | O(2<sup>N</sup>) | Backtracking / Generating 2<sup>N</sup> Subsets |
+| 11 | O(N!) | Factorial / Permutations / Combination Algorithm |
 
-```latex
-N                           Complexity            Possible Algorithms & Techniques
+- Sometimes the constraint is misleading, a "fake" limit:
+  - E.g. what is the rightmost digit of `n!` where `n < 10^18`? Starting from `n = 5`, the answer is zero!
+  - Say you need to calculate `F(n)` where `n < 10^9`. By analysis you discover that `F(n > 20)` is constant, and `n <= 20` is brute-forceable!
+- A trivial example of elimination is combination: `C(1000, 997) = 1000! / (997! * 3!) = (998 * 999 * 1000) / 6`.
+  - Generally, your target calculations can be highly simplified.
 
-10^18                       O(log(N))             Binary & Ternary Search / Matrix Power / Cycle Tricks / Big Simulation Steps / Values ReRank
-100 000 000                 O(N)                  A Linear Solution - May be a greedy algorithm
-40 000 000                  O(N log N)            linear # calls to Binary & Ternary Search / Pre-processing & Querying / D & C
-10 000                      O(N2)                 adhock / DP / Greedy / D & C / B & B
-500                         O(N3)                 adhock / DP / Greedy / ..
-90                          O(N4)                 adhock / DP / Greedy / ...
-30-50                                             Search with pruning - branch and bound
-40                          O(2^N/2)              Meet in Middle
-20                          O(2^N)                Backtracking / Generating 2^N Subsets
-11                          O(N!)                 Factorial / Permutations / Combination Algorithm
+---
+
+## Problem Abstraction
+
+**Video:** [YouTube](https://youtu.be/F0hmrbOW8nw)
+
+- **<ins>"Problem Abstraction"</ins>** is a great tool to get a different view of the problem, where you **<ins>redefine the problem in very "general" terms, AWAY from the problem domain</ins>**.
+- E.g. the problem talks about a set of words, and we can translate a word to another according to a cost function. What is the minimal cost to convert string A to string B?
+  - Problem abstraction: graph node = word, edge cost = cost function. What is the "shortest path" from node A to node B?
+- The power of abstraction is that it drops the problem domain (dictionary words in the example) and gives you a general definition.
+  - Our minds are filled with the basic algorithms' definitions, so we recognize the target algorithm FASTER.
+- So whenever you get a problem, think of ways to abstract it. You could reach the correct algorithm faster than you imagine.
+- But never drop the original problem. Sometimes your abstraction drops an important domain consideration.
+  - E.g. given a set of points in Euclidean space, find a path with the given criteria. Abstracting the problem to a general graph loses the Euclidean space, which was the **<ins>CLUE!</ins>**
+  - E.g. the given graph is bipartite and your abstraction dropped this feature.
+
+---
+
+## Problem Reverse
+
+**Video:** [YouTube](https://youtu.be/0wlc8Rhyybo)
+
+- Problem **<ins>reverse</ins>** is to **<ins>think backward in the problem definition</ins>**.
+- E.g. what is the probability that event `X` occurs?
+  - Reverse: what is the probability of event `~X`? Answer is `1 - P(~X)`. Sometimes calculating `~X` is far easier than `X`.
+- E.g. we have `2^N` subsets. Find subsets with property `X` (e.g. # 1s is 5).
+  - Reverse: find subsets with property `~X` (e.g. # 1s != 5). Answer = `2^N - count(~X)`.
+- E.g. find the minimum summation (many times min/max are interchangeable).
+  - Reverse: `Total - Maximum Summation`.
+- E.g. given an increasing/decreasing generated sequence (say Fibonacci) and a value, what is its index in the sequence?
+  - Reverse: given an index, can you get its value? If so, binary search on the index until you find the value's index.
+- Sometimes a problem is solvable through its main definition or its reversed one.
+- Sometimes the ONLY way to solve it is its reverse.
+
+---
+
+## Problem Simplification
+
+**Video:** [YouTube](https://youtu.be/x1rCxxKfFbM)
+
+Sometimes, thinking about a simpler or special version of the given problem helps you build up your intuition.
+
+### Case 1: Problem to Sub-Problems
+
+- In many cases, especially hard problems, a problem may be **<ins>decomposed into other sub-problems</ins>**.
+- Realizing these sub-problems may be easy or hard. **<ins>Sometimes, a problem can be divided in many ways</ins>**.
+- Sometimes problems occur:
+  - You keep trying the sub-problem with no hope!
+  - **<ins>Always remember, you are JUST solving a sub-problem you invented.</ins>**
+  - If you can't do it, maybe you need to think of another sub-problem... or tackle it in a totally different way.
+
+### Case 2: From Simple to Complex
+
+Sometimes you can think about a special problem/case, then try to update the solution for the general problem/case.
+
+- E.g. the problem mentions 3 constraints on the returned output. What if there are no constraints? What if only the 2nd constraint?
+- E.g. given an `R*C` 2D array? What if `1*1`? `1*2`? `2*1`? `2*2` ... increment to ... `R*C`.
+- E.g. given a polygon? What if it is just a triangle? What if it is convex?
+- E.g. a game consists of N players? What if 1 player? 2? 3 ... N players?
+- E.g. given a graph? What if it is a chain graph? What if a DAG? What if a tree?
+- E.g. given a 3D shape/array? What if 1D? What if 2D? 3D?
+- E.g. given a set of rectangles covering a big space? What if their coordinates are small?
+- E.g. find the answer in a given base? What if the base is only 10? What if the base is a prime number?
+- **<ins>In many cases, simplification is ad hoc: think how to start with a simple state.</ins>**
+
+Sometimes problems occur:
+
+- E.g. you started to solve the polygon problem for the convex case, BUT the convex case couldn't be incremented!
+- E.g. you started to solve the graph problem for the DAG case, BUT the DAG case couldn't be incremented!
+
+**<ins>Always have a vision</ins>** of how a special case may be incremented. **<ins>Don't consume a lot of time without return!</ins>**
+
+### Case 3: Simplification by Assumptions
+
+**<ins>The idea is to make some assumptions that make the problem easier, or a special case of the general one.</ins>**
+
+- Say you have to find X, Y and Z and use them to evaluate `F(X, Y, Z)`.
+  - You get confused trying to think about all of them together.
+  - Start making temporary assumptions to get thoughts about the solution. E.g. what if we SOLVED X, how do we find Y and Z?
+  - Found it harder? Think: what if we SOLVED X & Y, how do we find Z?
+
+### Summary
+
+- Generally, **<ins>problem simplification helps when you can't start with an idea and are stuck.</ins>** It opens up our brains to think creatively and encourages solutions.
+- Finally, the more experience you gain, the harder the problems you can attack directly without simplifying them.
+
+---
+
+## Thinking Incrementally
+
+**Video:** [YouTube](https://youtu.be/5zILiqyQ2ts)
+
+**<ins>An incremental algorithm processes the input step by step. In each step, it finds a way to update the old state with the new item.</ins>**
+
+### Example: Sorting
+
+Given N unordered numbers, find a sorting algorithm. To think incrementally:
+
+> Say we have sorted the first `m` items. How do we add item `m+1` and update the array to be sorted again?
+
+If we manage to do that, we have found an algorithm.
+
+Let's say the array is `10 2 7 4 15`, and we have sorted the first 3 elements (`2 7 10`). Can we add the 4th element (`4`)?
+
+YES: move it backward until it finds an element smaller than it.
+
+```text
+2 7 10 4   NO
+2 7 4 10   NO
+2 4 7 10   YES
 ```
 
-- Sometimes the constraint is misleading and it is a "fake" limit:
-  - E.g. what is 1st most right digit in n! where n < 10^18? Simply starting from n = 5, answer is zero!
-    Say you need to calculate F(n) where n < 10^9, by analysis you discovered that F(n > 20) is constant, and < 20 is brute forcable!
+This is the **<ins>Insertion Sort</ins>** algorithm.
 
-- As a trivial example for elimination is combination: Choose(1000, 997) = 1000! / (!997 _ 3!) = (998 _ 999 \* 1000) / 6
-  Generally, your target calculations could be highly simplified
+### Example: Expected Array After K Random Swaps
 
----
+Given an array, we perform K swap operations selected randomly. What is the expected array?
 
-# [Thinking - Problem Abstraction](https://youtu.be/F0hmrbOW8nw?si=qyo0Y7M0-qOyTw-y)
+> Say we have the answer array after `m` swaps. How do we update it for swap `m+1`?
 
-- **<ins>"Problem Abstraction"</ins>** is a great tool to have a different view of the problem, where you **<ins>redefine the problem
-  in very "general" terms AWAY from the problem Domain</ins>**.
+Let's say we have the array `a b c d`. A position has probability `prop1` to be selected in a swap, and `prop2` to not be.
 
-- E.g. if the problem talks about set of words, and we could translate a word to another according to a cost function.
-  What is minimal cost to convert string A to string B.
-  - Problem abstraction: graph node = word, edge cost = cost function.
-    What is "shortest path" to move from Node A to Node B.
+Now let's build the answer incrementally, updating the array step by step. Each position is either swapped with one of the other `n-1` values, or not swapped. Using the normal expectation equation:
 
-- The Power of Abstraction is that it drops with problem domain (dictionary words in the example) and give you a general definition.
-  The point, our mind is filled with the basic algorithms definition - hence recognizing the target algorithm FASTER.
+```text
+a' = a*prop2 + b*prop1 + c*prop1 + d*prop1   (first position)
+b' = a*prop1 + b*prop2 + c*prop1 + d*prop1   (second position)
+```
 
-- So when ever you got a problem, think in some ways to abstract it, you could reach correct algorithm faster than you imagine.
+Repeat `k` times. (SRM575-1-2)
 
-- But, never to drop the original problem, sometimes your abstraction drop some important domain consideration.
-  E.g. Given set of points in Euclidean space, find a path with the given criteria.
-  Abstracting the problem to a general graph representation, lose the Euclidean space, which was the **<ins>CLUE!</ins>**
-  E.g. the given graph is bipartite and your abstraction dropped this feature.
+In many cases, **<ins>incremental thinking needs the data sorted</ins>**, as the idea is based on growing the solution.
 
----
+### Example: Convex Hull
 
-# [Thinking - Problem Reverse](https://youtu.be/0wlc8Rhyybo?si=sjQL1Qsf9D4zRevs)
+Given N points in 2D space, find their convex hull.
 
-- Problem **<ins>Reverse</ins>** is to <ins>**think backward in the problem definition**</ins>.
+> If we have the convex hull of the first `m` points, how do we add point `m+1` and update to the next convex hull?
 
-- E.g. What is probability of event X occurs.
-  Reverse: What is probability of event ~X. Answer is 1 - ~X. Sometimes Calculating ~X is extremely easier than X.
+CAN'T!
 
-- E.g. We have 2^N subset, find subset with property X (e.g. # 1s are 5).
-  Reverse: Find subsets with property ~X (e.g. # 1s != 5). Answer = 2^N - Count ~X
+Let's sort the points relative to a corner point. Can we do the update now? YES.
 
-- E.g. Find Minimum Summation. (many times min/max are interchangeable)
-  Reverse: Total - Maximum Summation
+### Example: Expected Power of Bombs
 
-- E.g. Given An "inc/decreasing" generating Sequence (Say Fibonacci), Given a value, what is its index in the sequence?
-  Reverse: Given an index, could you get its value? If so, Binary Search on X tell finding vlaue index
+Given a set of squares `{(-R, -R), (R, R)}`, a random bomb is put inside each square. The power of a point is `X^2` (`X` = number of bombs at that point). Total power is the sum of all points' power. What is the expected power?
 
-- Sometimes, problem is solvable through its main definition or reversed one.
-  Sometimes, the ONLY way to solve it is its reverse.
+Sort the rectangles by `R`. Say we have the expected power of the first `m` rectangles. How do we update for the next one? (SRM526.5-1-2)
+
+### Notes
+
+- Sometimes the incremental algorithm's order is big, as the update operation is costly. If the order doesn't matter, consider randomizing the input; sometimes it helps.
+- Sometimes the update from one state to the next is systematic, so we can model it as a matrix and perform matrix power to get all incremental steps zipped into one matrix.
 
 ---
 
-# [Thinking - Problem Simplification ](https://youtu.be/x1rCxxKfFbM?si=DY1CkT6H-Cn1M5Yc)
+## Problem Domain Re-interpretation
 
-- Sometimes, thinking in a simpler or a special version of the given problems, helps you to build up your intuition.
+**Video:** [YouTube](https://youtu.be/9fwHOeebIgc)
 
-- ## Case 1: **<ins>Problem to Sub-Problems</ins>**
-  - In many cases, especially hard problems, a problem may be **<ins>decomposed of other sub-problems</ins>**.
-  - Realizing these sub-problems may be easy and may be hard. **<ins>Sometimes, a problem could be divided in may ways</ins>**.
+A problem may have a domain. E.g. given N cities, find a path from A to B. This problem lies in the graph theory domain.
 
-  - Sometimes problems occurs:
+What if the cities are in Euclidean space? Then we have 2 involved domains: graph and geometry.
 
-    You keep trying in the sub-problem with no hope!
-    **<ins>Always remember, you are JUST solving a sub-problem you invented.</ins>**
+Sometimes the solution requires you to **<ins>re-interpret the problem</ins>** in another domain. This is not always doable, but it may be the clue.
 
-    If could not do it, may be you need to think in other sub-problem...or tackle it in a totally different way
+### Example: Geometric
 
-- ## Case 2: **<ins>From simple to complex</ins>**
+Say we have teams in ICPC competitions. Each team has strength `(a, b)`. A team beats another if both `a1 > a2` and `b1 > b2`.
 
-  Sometimes, you could think in a special problem/case, and then try to update the solution for general problem/case.
-  - E.g. Problem mentioned 3 Constraints on the returned output. What if no constraints? What if 2nd constraint only?
+The solution internally requires knowing how many teams I can beat. This is doable in `O(n^2)`. What if `n` is very big? Can you re-interpret this problem's domain?
 
-  - E.g. Given R*C 2D array? what if 1*1? 1*2? 2*1? 2*2 ...increment to ... R*C
+Yes, geometrically! Imagine a plane where points are strengths `(a, b)`. A team with `(a, b)` beats the teams in the rectangle `(a+1, b+1) - (MAX_A, MAX_B)`. Find a way to count them FAST.
 
-  - E.g. Given a polygon? What if it was just a triangle? What if was convex?
+### Example: Geometric (Convex Sequence)
 
-  - E.g. Game consist of N players? What if 1 player? 2? 3 .... N players?
+Given a sequence `S` of integers and an operation that decreases an item by 1, what is the minimum number of operations to make this sequence convex `(e.g. S[i-1] + S[i+1] >= 2 * S[i], for each i)`?
 
-  - E.g. Given a graph? What if A chain Graph? What if DAG? What if tree?
+Imagine a plane where points are `(idx, S[idx])`... start to draw lines from the ith point to... and do... (don't care about the details).
 
-  - E.g. Given a 3D shape/array? What if 1D? What if 2D? 3D?
+### Example: Mathematical
 
-  - E.g. Given set of Rectangles covering Big Space? What if their coordinates are small?
+You are given a set of states, each represented in terms of other sub-states. Evaluate the value of a given state.
 
-  - E.g. Find answer in the given base? What if base only is 10? base is a prime number?
+Let's re-interpret it mathematically. Let each state be a variable, so we have N variables. Construct a matrix of the variables' relations. Gaussian elimination is the solution... (don't care about the details).
 
-  - E.g. **<ins>In many cases, simplification is adhock - think how to start with simple state</ins>**
+### Example: Graph
 
-  Sometimes problems occurs:
-  - E.g. you started to solve the polygon problem for convex case, BUT convex case couldn't be incremented!
-  - E.g. you started to solve the graph problem for DAG case, BUT DAG case couldn't be incremented!
+Given a set of boxes, each box has a key and is opened by a certain key. Given a starting key, can you open all of them?
 
-    **<ins>Always have a vision</ins>**, how a special case may be incremented? **<ins>Don't consume lot of time without return!</ins>**
-
-- ## Case 3: **<ins>Simplification by Assumptions</ins>**
-
-  **<ins>Idea is to make some assumptions that make problem easier, or special of general one.</ins>**
-  - Say you have to find X, Y and Z and use them in evaluating F(X, Y, Z).
-    You got confused due to trying to think in all of them together.
-    Start to do temporary assumptions to have thoughts about the solution. E.g. What if we SOLVED X, how to find Y and Z?
-    Found it harder? Think What if we SOLVED X & Y, how to find Z?
-
-- Generally,
-  **<ins>Problem simplification helps when you can't start with an idea and is stuck.</ins>**
-  They open up our brains to think creatively and encourage solutions.
-
-- Finally,
-  The more experience you gain, the harder problems you can directly attack without simplifying them.
+- Let's re-interpret it as a graph. Think of keys as graph nodes. We start from a certain node (key). We move from one key to another by opening a box. The solution is now an Eulerian path.
+- Alternatively, think of boxes as nodes, with an edge from box to box if it holds its key. Add an extra source node for the starting key.
 
 ---
 
-# [Thinking - Incrementally](https://youtu.be/5zILiqyQ2ts?si=znQ6NC-exUf9Vezh)
+## Search Space and Output Analysis
 
-**<ins>Incremental algorithm is one that process input step by step, in each step it finds its way to update the old state with new item.</ins>**
+**Video:** [YouTube](https://youtu.be/YUIwEX8UEN0)
 
-- E.g. Given N unordered Numbers, find a sorting algorithm. To think incrementally, you do the following:
+One of the important ways to tackle a problem is to start from the output and analyze it and its space.
 
-  [Say we have sorted the first m items], how to add the m+1 item and update array to be again sorted?
-  If we managed to do that, we found an algorithm.
+When we are solving a problem, there could be many candidate solutions for it.
 
-  Let say array is `10 2 7 4 15`
+- A candidate solution is a member of a set of possible solutions to a given problem.
+- A candidate solution does not have to be the target solution to the problem: it is just part of the set that satisfies all constraints.
+- The space of all candidate solutions is called the feasible region, feasible set, **<ins>SEARCH SPACE</ins>**, or solution space.
+- Every candidate solution `C` is good IFF `satisfyConstraints(C) = TRUE`.
+- Every candidate solution `C` is mapped to `F(C)`, which is the evaluation of this `C`.
 
-  Let's say we have sorted the first 3 elements (then we have 2 7 10), could we add 4th element (4)?
+There are 3 things to consider:
 
-  YES, move backward tell find an element 4th element is greater than it
-  Intially
+- Let `S = {C1, C2, ...}` be the set of candidate solutions.
+- Let's define `F(C)` according to the problem statement.
+- Let `F(C) = O`, the output of the function.
 
-  `2 7 10 4 NO`
+We need to think about:
 
-  `2 7 4 10 NO`
+1. **Search space size** `|S|`: # of candidate solutions
+2. **Nature of `F`**: the function that generates the output
+3. **Output bounding**: the output of the function
 
-  `2 4 7 10 YES`
+### Search Space Size |S|
 
-  This is called **<ins>Insertion Sort</ins>** Algorithm.
+Sometimes the whole search space size `|S|` is small enough to brute force it.
 
-- E.g. Given an array, we perform K swap operations selected randomly, what is expected array?
+- Brute-force search (exhaustive search) is to systematically enumerate all possible candidates for the solution and check whether each candidate satisfies the problem's statement.
 
-  [Say we have the answer array after m swaps], how to update the m+1 swap?
+E.g. given an array of length `N = 1000`, what is the maximum difference between a pair of numbers?
 
-  Let say we have array a b c d .. a position is prop1 to be selected in a swap, prop2 to not.
+- What is the search space? It seems we could try every pair and maximize among them.
+- Then we try `N^2` pairs, overall `10^6` solutions, which is doable! So brute force is enough.
 
-  Now, let's build answer incrementally, that step by step we update the array.
+Let's say the array is `2 5 1 4`. Then we try:
 
-  For each position, it is either swapped with one of n-1 var, or not swapped. Using normal Expectation Equ
+```text
+C            : (2, 5)  (2, 1)  (2, 4)  (5, 1)  (5, 4)  (1, 4)
+F(C) = |A-B| :   3       1       2       4       1       3
+```
 
-  E.g, for first position : `a' = a*prop2 + b*prop1 + c*prop1 + d*prop1`
+The best `C` is `(5, 1)` with `F(C) = 4`. See the 3D image.
 
-  E.g, for second position: `b' = a*prop1 + b*prop2 + c*prop1 + d*prop1`
+What if `N = 100000`? Then we have `10^10` pairs! Exhaustive search is impossible, as in many typical problems.
 
-  Repeat for k times. SRM575-1-2
+Then we need to think of better ways. A better algorithm may be many things! Let's make an observation:
 
-  In Many cases, **<ins>Incremental Thinking needs data sorting</ins>**, as its idea is based on growing up the solution.
+- **Observation:** the maximum difference is between the smallest and the largest number!
+- So if we sort the array, `last - first` is the solution.
+- Sorting is `O(n log n)`, so `10^5` is doable.
+- Sorted array: `1 2 4 5`. Solution is `5 - 1 = 4`.
 
-- E.g. Given N points in 2D space, find a convex hull of them
+Sometimes we implement the exhaustive search, but use lots of tricks to make it run in time, e.g. search space pruning, branch and bound, memoization...
 
-  [If we have the convex hull of the first m points], how to add the m+1 point, and update to the next convex hull?
+### Nature of the Target Function
 
-  CAN'T!
+We need to think about the requested function. Sometimes it follows popular styles, and sometimes it is ad hoc. Let's see some cases.
 
-  Let's sort the points relative to a corner point, could we do the update?
+- **Decision problems (True / False)**
+  - 2-SAT, Bellman difference constraints, games (Nim/Grundy), graph conflict? Is it bipartite? Does a system of linear equations have a solution?
+- **Optimization problems:** find the minimum/maximum `F()`?
+  - First, think about all the algorithms that can do optimization:
+    - Common: BF, DFS, BFS, DP, Greedy, Binary/Ternary Search, D & C, B & B, RMQ/LCA, Line Sweep, MCMF...
+    - Minimization: Min Cut / Vertex, MST, Dijkstra, Convex Hull...
+    - Maximization: Max Flow, Max Independent Set, GCD...
+- **Counting problems**
+  - E.g. DP, combinations, permutations, inclusion-exclusion, matrix power.
+  - In counting problems, especially DP problems, the answer may be computed in different ways. One of them may be the clue.
 
-  YES
+E.g. say we have `M` segments, each of length `L`, and want to know how many configurations there are:
 
-- E.g. Given set of squares, {(-R, -R), (R, R)}, a random bomb is put inside each square.
+- You could think the data is built layer by layer, and the next layer connects with something in the old layer (3 layers).
+- You could think of the segments in traversal order, from left to right... going bottom and up.
 
-  Power of a Point is X^2 (X number of bombs in point). Total power is sum of points power. What is expected power?
+```text
+---1---     --4----     ---6---       ---10---
+   ---2---                ---7--- ---9---
+        --3---      --5---     ---8---
+```
 
-  Sort the rectanges based on R. Say we have expected power of first m rectanges, how to update for next? SRM526.5-1-2
+Generally, we need to think about `F` and its nature, especially in ad hoc cases.
 
-- Sometimes, the incremental algorithm order is big, as update operation is costive.
-  In case order doesn't affect, consider input randomization, somtimes help.
+**Equation reformulation**
 
-- Sometimes update from state to another is systematic, that we could model it in a matrix,
-  and perfrom matrix power to get all incremental steps zipped in one matrix.
+- In many cases an equation can be extracted (if not given explicitly), and reformulating it makes the solution clear.
+- Nested and triple linear summations will most probably be reformulated.
+
+### Output Bounding
+
+It is very important to bound the output of the function `F`, i.e. bound its min value and/or its max value.
+
+- In many cases, this is the clue. You may estimate different bounds based on your needs.
+- E.g. say we can solve it with an `O(n log n)` algorithm if we manage to bound the output to `< 100000`. Then that bound is enough, ALTHOUGH the correct bound is `5000`.
+
+#### Example: SRM522-1-2 (CorrectMultiplication)
+
+Given `a`, `b`, `c`: find the minimum value of `|A - a| + |B - b| + |C - c|`, where `A`, `B` and `C` are positive integers satisfying `A * B = C`.
+
+- Once with `a, b, c <= 10^6`
+- Once with `a, b, c <= 10^9`
+
+You could think of 2 equivalent things to bound: `(A, B, C)` or `RESULT = |A - a| + |B - b| + |C - c|`.
+
+Clearly, bounding `RESULT` bounds the 3 variables, especially due to the nature of multiplication.
+
+- What is the best `RESULT`? `A = a, B = b, C = c`, then `RESULT = 0`.
+- What is the worst `RESULT`? `A = 1, B = 1, C = 1`, then `RESULT = a + b + c - 3`.
+
+How does the worst case bound `A`, `B` and `C`?
+
+- Let `C = RESULT + c`. Then `|C - c| = |(a + b + c - 3) + c - c| = |a + b + c - 3|`.
+  - So clearly, `C` must be `<= RESULT + c`.
+  - Similarly: `A <= RESULT + a` and `B <= RESULT + b`.
+- Then for every `A <= RESULT + a` and every `B <= RESULT + b`, do a check! This will never run in time!
+- We know that `A * B = C`, so `A <= C` and `B <= C`. Then `A <= RESULT + c` and `B <= RESULT + c` too. Doesn't help!
+- Use more of `*`: let `A = X`, then `B <= C / X`. So `B` is tightly bounded by the value of `A`.
+- Then for every `A <= RESULT + c` and every `B <= C / A`, do a check. This fits the `<= 10^6` case ONLY.
+- The interesting thing is that, given `A`, we can approximate `B = c / A`. It could be a fraction, so try `-1`, `+1`. Still only fits `10^6`.
+
+Let's think about multiplication more! `12 = 1*12, 2*6, 3*4, 4*3, 6*2, 12*1`
+
+- Wait, after `sqrt` the pairs repeat what is before it! `A` and `B` are the 2 factors of `C`.
+- So we only need to try `A` up to `sqrt(RESULT + c)`. In a real contest, you don't need to know `RESULT + c` exactly. Assume it is even `10^10`!
+- Trying `A` only up to `sqrt` misses the cases where it is after `sqrt`. So swap `(a, b)` and do the same. This way we guarantee every case is tried.
+
+#### Example: SRM507-1-2 (CubePacking)
+
+We have `Ns` cubes with edge length 1 and `Nb` cubes with edge length `L`, where `Ns <= 10^9`, `Nb <= 10^6`, `L <= 10`. What is the minimum volume of a box that packs all the cubes?
+
+You could think of 2 equivalent things to bound: `(X, Y, Z)` or `RESULT = X * Y * Z`.
+
+- Clearly, answer `(2, 4, 5)` is the same as `(5, 4, 2)`. So we consider only `X <= Y <= Z`.
+
+Brute force:
+
+```text
+for each X up to some bound
+    for each Y up to some bound
+        find Z given X, Y
+```
+
+Unless we find very tight bounds, we should think of another approach!
+
+Let's try to bound the result:
+
+- If we have `Nb` cubes only, the result is `L^3 * Nb = 10^9`.
+- If we also have `Ns` cubes, we could set them on a base of `L^2`. So the answer is `10^9 + 10^9 / 10 <= 2 * 10^9`.
+- So we have a bound of 2 billion for the result. Big? No: it is `X * Y * Z <= 2 * 10^9`. See how this affects `X`, `Y`, `Z`.
+- Let the bound be `1000`. What are the max values? `10 * 10 * 10`. If `X = 11`, then `Y < X`, but we said `X <= Y <= Z`.
+- So `X` is limited to the cube root, `RESULT^(1/3)`.
+- Similarly, given `X`, `Y` is limited such that `Z >= Y`. Then `X * Y * Y <= RESULT`.
+
+```cpp
+for (ll x = L; x <= limit/x && x*x <= limit / x; ++x) {             // make sure x * x * x <= limit
+    for (ll y = x; x <= limit / y && x * y <= limit / y; ++y) {     // make sure x * y * y <= limit
+```
 
 ---
-
-# [Thinking - Problem Domain re-interpretation](https://youtu.be/9fwHOeebIgc?si=5aK2KcJEg-XOslUO)
-
-- A problem may have a domain: E.g. given N cities find a path from A to B?
-
-  This problem lies in graph theory domain.
-
-  What if the cities are in Euclidean space? Then we have 2 involved domains: Graphical and Geometrical.
-
-  Sometimes, the solution requires you to **<ins>re-interpret the problem</ins>** in another domain. This is not always do-able, but may be the clue.
-
-- E.g. Say we have teams in ICPC competitions. Each team has strength (a, b). Team beat another if both `a1 > a2` and `b1 > b2`.
-
-  The problem solution in its internals requires knowing how many teams I could beat. This is doable in O(n^2). What if n so big?
-
-  Could you reinterpret this problem domain?
-
-  Yes, Geometricallly!
-
-  Imagine plane where points are strength (a, b).
-
-  Now, Team with (a, b) beats the teams in rectangle (a+1, b+1) - (MAX_A, MAX_B). Find fast way to count them FAST.
-
-- E.g. Given a sequence S of integers, and operation to minimize an item by 1, what is minimum operations applied to
-
-  let this sequence convex `(e.g. S[i-1] + S[i+1] >= 2 \* S[i], for each i)`
-
-  Imagine plane where points are (idx, S[idx])...start to draw lines from ith point to....and do.... (don't care with details)
-
-- E.g. You are given set of states, each one is represented in terms of other sub-states, evaluate value for a given state.
-
-  Let's reinterpret it Mathematically. Let each state is variable. Then we have N variables.
-
-  Construct a matrix of the variables relations, Guassian Elimination is the solution .... (don't care with details)
-
-- E.g. Given set of boxes, each box has a key and is opened by certain key. Given a starting key, could you open all of them?
-
-  Let's reinterpret it Graphically. Think in keys as graph nodes. We start from certain node(key). We move from key to another, by opening a box.
-
-  Solution now is Eulerian Path.
-
-  What about thinking in boxes as nodes, and form box to box an edge if it has its key.
-
-  An extra source node for the starting key.
