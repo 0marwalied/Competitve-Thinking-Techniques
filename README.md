@@ -17,6 +17,7 @@
 13. [Misc, Solution Verification, Implementation](#misc-solution-verification-implementation)
 14. [Error Inspection, History Recording, Contest Strategy](#error-inspection-history-recording-contest-strategy)
 15. [Let's Put It All Together](#lets-put-it-all-together)
+16. [ACM Algo Sheet (PDF)](ACMAlgoSheet.pdf)
 
 ---
 
@@ -446,7 +447,7 @@ C            : (2, 5)  (2, 1)  (2, 4)  (5, 1)  (5, 4)  (1, 4)
 F(C) = |A-B| :   3       1       2       4       1       3
 ```
 
-The best `C` is `(5, 1)` with `F(C) = 4`. See the 3D image.
+The best `C` is `(5, 1)` with `F(C) = 4`.
 
 What if `N = 100000`? Then we have `10^10` pairs! Exhaustive search is impossible, as in many typical problems.
 
@@ -1058,7 +1059,7 @@ We talked about discipline for reading, many thinking tools, verification and im
 - The most important discipline is for the order of the many tools!
   - E.g. should we think about problem simplification first, or problem domain re-interpretation? Develop your own.
 
-Let's put it all in one summarized document!
+Let's put it all in one summarized document! See the [ACM Algo Sheet (PDF)](ACMAlgoSheet.pdf).
 
 ### How to Practice to Achieve the Goal
 
