@@ -15,6 +15,8 @@
 11. [Search Space and Output Analysis](#search-space-and-output-analysis)
 12. [Observations Discovery](#observations-discovery)
 13. [Misc, Solution Verification, Implementation](#misc-solution-verification-implementation)
+14. [Error Inspection, History Recording, Contest Strategy](#error-inspection-history-recording-contest-strategy)
+15. [Let's Put It All Together](#lets-put-it-all-together)
 
 ---
 
@@ -750,12 +752,349 @@ Test special cases. Testing the boundaries is a must, + revise **<ins>SPECIAL CA
 
 #### Failed?
 
-Check the error inspection list.
+Check the [error inspection list](#error-inspection).
 
 #### Got Accepted? Tips for Improving Yourself Further
 
 1. **<ins>Try to make the code shorter</ins>**. Check other coders' available code, like on TC, and learn from it.
 2. **<ins>Try to make the code faster</ins>**. On sites like SPOJ and UVa, you can see the fastest solutions. Challenge yourself.
 3. **<ins>Check whether other approaches to solving it are possible</ins>**. E.g. see forums / editorials.
+
+---
+
+## Error Inspection, History Recording, Contest Strategy
+
+**Video:** [YouTube](https://youtu.be/uKSLJw0ZUd8)
+
+### Error Inspection
+
+#### General Inspection
+
+- Do you terminate before reading the whole input? Do you break while reading, so the test case is not fully read?
+- Correct input file / correct input copy?
+- Correctly initialize between test cases.
+- Correct reading: e.g. `scanf("%d ", &cases);` Is the space correct for this input file?
+- Tested corner cases?
+- If you take something from your library, that does not mean it is 100% right.
+- If you take something from your library, revise its comments & prerequisites.
+- Validate:
+  - Input stopping conditions
+  - Functions' base cases / problem logic lines
+  - No TYPOs
+  - Used data types are enough to avoid overflow
+  - Operators `*`, `^`, `/`, `%`:
+    - `/0`, `%0`, `/EPS`, `(n) % x`, `(-n) % x`, `+/- EPS`
+    - `*`, `^`, counting problems = overflow
+  - Results fit in 32-bit operations, but what about intermediate values?
+  - Correct `OO` value: the initial value when you maximize & minimize.
+  - `x % m`: is `x` negative? Given matrix `A`, find `(A^b) % M`: make sure `A` is initialized correctly in case of negatives.
+  - `if (x % 2 == 1)`... what if `x` is negative?
+  - Set or multiset?
+  - Wrong pair comparisons: `pair1 > pair2` does not check both elements for larger.
+  - Truncate or approximate? Double issues: watch out for `-0.0`; `floor(-2.3) = -3` but `floor(2.3) = 2`.
+  - Not a number (`NaN`), which comes from `sqrt(-ve)`, `0/0`, `acos(1.00000000001)` or `acos(-1.000000000001)`.
+  - `lp(i, n) lp(j, i+1, n)`: are there at least 2 elements? Do you need special handling?
+- Precision problems:
+  - Calculate the worst precision, e.g. `1 / 10^9 / 10^5`.
+  - Avoid double operations if possible, e.g. integer floor & ceil, even with in-depth replacement.
+  - Try to do double operations as locally as possible.
+    - E.g. sum all vs. sum part + `call(nxt)`.
+  - `cout`-ing doubles changes their value a little.
+  - Binary search to 9-digit precision, and display `x * 100`: the output has only 7-digit precision.
+- BFS with more than one start state:
+  - Make sure they are all at the same depth.
+  - In case of a lexicographic answer, make sure you use a priority queue.
+  - Do we need to validate the initial states?
+
+#### WA
+
+- Pick moderate examples, and do problem semantic tracing.
+- Sometimes the tricky code you added to make programming easier is just a **<ins>KILLER BUG</ins>**.
+  - TRY to validate your fancy added code, to avoid debugging silly mistakes.
+  - E.g. appending to a 2D strings array to make it a complete 2D grid.
+    - Take care: is the appended character part of the input? Does it matter?
+- If you have a direction array, does the order matter?
+- **<ins>OVERFLOW</ins>**:
+  - Read numbers `N < 2^M` where `M = 60`.
+  - Manipulating bit masks with `N >= 32`, e.g. `1 << 40`.
+  - Multiplications (cross product), powers & base conversions.
+  - Is the whole code handled for OVERFLOW, or is it a mix of `int` and `LL`?!
+    - `1 << x` or `1LL << x`
+  - Correct overflow handling:
+    - E.g. instead of `if (a * b > OO)`, use `if (a > OO / b)`.
+    - E.g. instead of `if (a + b > OO)`, use `if (a > OO - b)`.
+  - Input is a 32-bit integer:
+    - Yes, `int x;` will be sufficient, but take care with the integer range.
+    - `int x; cin >> x; x = -x; code(x);`
+    - What if `x = -2^31`? Then `-x = 2^31`, which is OVERFLOW.
+  - Exhaustive adding.
+  - The final answer fits in 32-bit, but intermediate results don't (e.g. polynomial evaluation).
+- Wrong stopping conditions:
+  - A test ends with `TestEnd` and the input with `InputFinish`. What if such words also appear inside the main input?
+  - You may need to read 5 numbers, and alert if any is invalid:
+    - `lp(i, 5) { cin >> x; if (!valid(x)) { ok = 0; break; } }` → what about the REMAINING input?
+  - Read until the number is less than 0: `if (n == -1) break;` → `if (n < 0) break;`
+  - Read until `x` & `y` & `z` are zero.
+  - Read until one of `x` or `y` or `z` is zero.
+  - Read until input `L, U` is `L = U = -1`:
+    - Stop: `if (L == -1 && U == -1) break;`
+    - Check whether input like `L = -2, U = 3` is valid or not.
+    - E.g. number of primes in range `[-2, 3]` = 2.
+  - Each block is terminated by a line starting with `e`:
+    - `e`
+    - `egg`
+  - Each block is terminated by a line containing `#`:
+    - `#`
+    - `Is this tricky #?`
+- Tricky text description:
+  - A word is a "sequence of upper/lower case letters":
+    - This means `ali` is 1 word, `X-Ray` is 2 words, `ali's book` is 3 words.
+  - Given 2 integers `i, j`, find the number of primes between them, or in a RANGE:
+    - Input can be `4 200` OR `200 4`.
+  - Given an `N*M` grid, read N lines, each starting with M chars. E.g. `3*2`:
+
+    ```text
+    1st line -> ab
+    2nd line -> cdEXTRA    // depend on the read N, M, as RTE may happen
+    3rd line -> ef
+    ```
+
+  - Don't accept numbers with leading zeros?
+    - Don't accept `004`, but accept `0` (special case).
+
+- Geometry:
+  - Are there duplicate points? Does it matter? Collinearity?
+- Graph:
+  - Connected or disconnected?
+  - Directed or undirected?
+  - Self-loops?
+  - Multiple edges & their effect (max flow: sum, shortest path: min).
+- Precision:
+  - Watch out for `-0.0`.
+  - `int x = (int)(a +/- EPS)` depends on `a > 0` | `a < 0`.
+
+#### TLE
+
+- Maybe it is a bug, and just an infinite loop.
+- Can the results be precomputed in a table?!
+- Function calls may need reference variables.
+- Is `%` used extensively? Is `memset` used extensively?
+- Which blocks of code represent the order? Do we just need to optimize them?
+- Big input file:
+  - Need `scanf` & `printf`.
+  - Optimize code operations.
+  - Switch to arrays and `char[]`.
+- DP problems:
+  - Do you clear each time while it is not needed?
+  - Clear only the part of memory you need, not all of memo, or use a boolean array.
+  - The base case order is not `O(1)`:
+    - Make sure `if (memo != -1)` comes before the base case.
+  - Use effective base conditions:
+    - E.g. if you are sure `dp(0, M)` is `X`, don't wait until `dp(0, 0)`.
+  - The DP state did not change, so infinite loop:
+    - `DP(i)` calls `DP(i+s)` where `s` is in `[0, 4]`.
+  - Return result `% 10^7`, so each time you do an operation, you apply `%`:
+    - If DP is huge, change to `while (ans >= 10^7) ans -= 10^7`.
+    - If mod is `2^p - 1`, use bitwise.
+- Backtracking:
+  - If you have different ways to do it, try the one that minimizes stack depth.
+- Graph problems:
+  - Generate dynamic sub-states (edges) only when necessary.
+
+#### RTE
+
+- Correct input file?
+- Array index out of bounds:
+  - Make sure to have the correct array size. E.g. if indexing N 1-based, `arr[N+1]`.
+  - Make sure there is no wrong indexing: `x < 0 || x >= n`.
+    - Find primes in range `[-2, 3]`.
+    - Find factorial `-5!`.
+  - In DP, `memo[X][Y]`: check you access the dimensions correctly.
+  - In DP, if you have invalid states, make sure to filter them before checking the memo.
+- Stack overflow from infinite recursion:
+  - Visited array not marked correctly.
+  - DP with a cyclic / wrong recurrence.
+- You have data structures that require huge data.
+- `/0`, `%0`.
+- Extensive memory allocation until RTE.
+- Using an incorrect compare function (e.g. one that returns the same answer for `(A, B)` as for `(B, A)`).
+- Using uninitialized data: `int x; v.resize(x); cin >> x;`
+- Watch out: if a multiset contains `(3 3 3 3 6 9)` and you erase `3`, it will be `(6, 9)`.
+  - To delete one item, use an iterator to find & delete it.
+- `struct T { int A[]; };`
+
+### History Recording and Revision
+
+Imagine: after some years of hard practice, you solved like 1000 problems!
+
+- 1000 problems are typically a great experience: ideas from everywhere, challenges from different zones.
+- Imagine you were solving a problem that you solved before, but you made the SAME mistakes you made before! Or couldn't solve it without getting the same hint!
+- Then you did not fully utilize your experience from the 1000 problems!
+
+Following are some tips!
+
+#### History Recording
+
+It is very useful to record lots of statistics about what you solved. Maintain a file for all problems containing:
+
+- Problem statement ID / URL
+- Problem statement text level (Easy, Medium, Hard)
+- Idea level
+- Code level
+- Problem solution category (e.g. branch and bound search)
+
+In the source code of a problem, write an idea sketch for hard problems. Make sure it is clear.
+
+Always name your source code files with problem IDs. E.g. TC problem `350_D1_3.cpp`, UVa with its ID (e.g. `10123.cpp`).
+
+Maintain 2 files for every category. E.g. for graph theory:
+
+- **Graph Theory Problems:** cluster them into the above 3 levels. List the problems.
+- **Graph Theory Ideas:** write down every hard problem you suffered with until AC. Write the problem ABSTRACT and a solution sketch.
+
+In the future, you can practice whatever you want: just open your files and target a problem.
+
+#### History Revision
+
+One of the keys to success is **<ins>history revision</ins>**. Through it, you may:
+
+1. **Check some hard problems for a category**, then make sure the idea is present in your mind. If needed, re-solve the problem. This highly improves your level.
+2. **Think of improvements to code & idea.** Many times a problem can be solved in many ways and written in many ways.
+3. **<ins>Connect ideas.</ins>** When you revise the abstracted problems and sketched solutions in one of the categories, try to think about the ideas' relations.
+   - Even try to think across categories. You could connect something from DP to a solution in max flow.
+   - Generally, when you learn something new, think how it is connected to everything you learned!
+4. **<ins>From experience to knowledge:</ins>**
+   - Typically we study and then practice, so we gain experience.
+   - **<ins>It is very powerful to try to reorganize the experience into knowledge format again.</ins>**
+   - 2 benefits of that:
+     1. You don't lose the experience due to solving a lot, or feel a mess due to lots of notes about problems.
+     2. When teaching new generations: you transfer basic knowledge + knowledge from experience → then they work on higher challenges.
+   - As an example, when you read textbooks on dynamic programming, you may read about 4 problems that represent 2 recurrence styles. When you solve, you will discover dozens of recurrences and challenges. Convert them into knowledge.
+
+### Contest Strategy
+
+As a contestant, you should have discipline in tackling a problem. The team too should have discipline in its behavior. Every team should realize its skills, develop a strategy, and practice it.
+
+E.g. the following is a **TerminalManStrategy**, one of dozens of strategies to try.
+
+> **Note:** This was my team's strategy in Regionals 2010. TerminalManStrategy means the fast member (e.g. Meeda) is on the PC, and the others are thinking and preparing stuff for him. We used this plan to utilize the special skills in the team.
+
+1. Meeda will set up the environment and write the template.
+2. Mostafa will sort the problems, give a problem to Yasser, and read another one.
+3. The team should manage to read all problems within the 1st hour, and discuss all problems (except the n+1's) within another 30 minutes.
+4. If Mostafa or Yasser finds an ace before Meeda finishes, they will give it to Meeda to solve.
+5. If Meeda finishes before an ace is found, he will take the next problem to read.
+6. Mostafa and Yasser will be thinking, and if they get a solution for a problem, they will add it to Meeda's queue.
+7. Everyone should estimate the size of code & time as carefully as possible.
+8. Meeda should use the scoreboard as the main guide for solving problems, and in case of a tie, work on the shortest first.
+9. Before writing any problem, Meeda should read the problem statement, input and output sections again.
+10. When Meeda finishes writing a problem, Mostafa or Yasser will join him to review his code and add some corner cases.
+11. Yasser pipelines if: Meeda gets stuck on a problem, or other teams can beat our score in case of a tie in problems.
+12. Once Meeda's queue is empty, he joins the team and works in pair style, or triple in the last 1.5 hours.
+13. Yasser and Mostafa keep working to sketch problem solutions until discovering the n+1 problems.
+14. Yasser and Mostafa work hard to find the easiest n+1, and write its code & revise it very well.
+15. Once Meeda finishes all medium problems, the whole team works on writing the n+1 problem together.
+16. After each hour, a break-point is done to check the team status and other teams' scores & accepted problems.
+
+In case of WA status:
+
+1. Fast revise for: corner cases, limits, output format (maybe the original reader of the problem joins for that). **[10 min]**
+2. If no bugs, and a stress test is effective, DO IT. **[Max 10 min]**
+3. The original reader of the problem should get a printed copy and debug, while Meeda navigates to the next one. **[10 min]**
+4. If no bugs, pend the problem. Later, a 3rd member may debug the code or rewrite it from scratch.
+
+Notes:
+
+- Don't let a problem kill the team's time.
+
+---
+
+## Let's Put It All Together
+
+**Video:** [YouTube](https://youtu.be/f_lt366qTZc)
+
+### The Optimal Desire
+
+Let's check some thinking paths.
+
+![Thinking Paths](https://github.com/mostafa-saad/ArabicCompetitiveProgramming/blob/master/05%20Thinking%20Techniques/Algorithms_Practice_17_Let%27s_Put_All_Together/ThinkingPaths.jpg?raw=true)
+
+### Remember?
+
+Ad hoc vs. techniques vs. algorithms knowledge:
+
+- **<ins>Remember to make it 75:25 training for ad hoc vs. techniques vs. algorithms knowledge.</ins>**
+- And approach techniques much more, before algorithms knowledge.
+
+A PROBLEM needs: understanding the statement + thinking + idea + verification + implementation + debugging.
+
+To be good, you must administrate the **<ins>SKILL</ins>** for each task.
+
+From hardest: thinking → verification → implementation → debugging → understanding the statement.
+
+When facing a problem, it requires all the skills. For each problem, each skill is in one of 3 **<ins>ZONES</ins>**:
+
+- **Zone 1:** the skill is mastered at this level (thinking, implementation, debugging...).
+- **Zone 2:** the skill is not enough without a little suffering and maybe some hints, but it is finally manageable.
+- **Zone 3:** the skill is too weak for such a challenge right now.
+
+To improve your skills correctly, you need:
+
+- **Discipline:** a systematic way to follow. That is, you develop guidelines to follow, and evaluate/update them for every problem.
+- **Self-monitoring:** KEEP revising your strategies in reading, thinking, coding, and your training plan.
+
+You could practice for many hours and still have slow progress!
+
+- It is a matter of quality, not quantity!
+- It is a matter of smart work, not hard work.
+
+> **Work smart, not hard = Zone 2 + Self-Monitoring + Discipline**, for EVERY solving phase.
+
+### Compilation
+
+We talked about discipline for reading, many thinking tools, verification and implementation.
+
+- In a real contest, we can't check all the notes! We need a summary!
+- The most important discipline is for the order of the many tools!
+  - E.g. should we think about problem simplification first, or problem domain re-interpretation? Develop your own.
+
+Let's put it all in one summarized document!
+
+### How to Practice to Achieve the Goal
+
+**<ins>Theoretically</ins>**, when you face a problem, you should exhaust all your time until you reach a **<ins>"Stuck in thinking"</ins>** state.
+
+- In this state, you can't do anything at all anymore!
+- You shouldn't declare a fake "I am stuck" to yourself! Stuck means stuck!
+- In other words, if you administrated lots of thinking algorithms and tools... you should try them all.
+
+After declaring "I am stuck", you should summarize everything you tried and WHY you couldn't make use of it.
+
+- E.g. I can't think of a problem reverse to try!
+- E.g. I can't model it as a divide and conquer problem!
+
+Then you start to get hint by hint from the editorial/coach... and see how each could help. If you still can't, get more hints.
+
+Once you read the whole solution and understand it, ask yourself the most important question on earth!!!
+
+> **WHY COULDN'T I DO IT MYSELF?**
+
+- Is it your fault?
+  - You made a mistake in calculations!
+  - You calculated the order wrong and discarded the problem!
+  - It is divide and conquer, but you did not think enough.
+  - ...
+- Or is it because it is something outside your skills?
+
+If it is the first one, you should see how to do better next time! Otherwise, you should update your notes to manage it next time.
+
+**<ins>Practically</ins>**, this could consume much, much time! From time to time, try to do just a subset of these to solve a problem.
+
+- E.g. you may consider some algorithms? Some thinking tools? Give each like 5 minutes, not more!
+- E.g. sometimes you read the whole solution at once, and sometimes you read it hint by hint.
+
+So you do all these steps, but it differs from problem to problem!
+
+Finally, even when we solve the problem, we should **<ins>ASK ourselves how to solve it much faster next time!</ins>**
 
 ---
